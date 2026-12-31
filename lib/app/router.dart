@@ -1,13 +1,32 @@
 import 'package:go_router/go_router.dart';
 
 import '../features/home/presentation/home_screen.dart';
+import '../features/live_status/presentation/live_screen.dart';
+import '../features/reservation/presentation/pnr_screen.dart';
 import '../features/search/presentation/search_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
+import '../features/trains_between/presentation/trains_screen.dart';
+import 'app_shell.dart';
+
+StatefulShellBranch _branch(String path, GoRouterWidgetBuilder builder) =>
+    StatefulShellBranch(routes: [GoRoute(path: path, builder: builder)]);
 
 final router = GoRouter(
   routes: [
-    GoRoute(path: '/', builder: (_, _) => const HomeScreen()),
-    GoRoute(path: '/search', builder: (_, _) => const SearchScreen()),
-    GoRoute(path: '/settings', builder: (_, _) => const SettingsScreen()),
+    StatefulShellRoute.indexedStack(
+      builder: (_, _, shell) => AppShell(shell: shell),
+      branches: [
+        _branch('/', (_, _) => const HomeScreen()),
+        _branch('/stations', (_, _) => const SearchScreen()),
+        _branch('/pnr', (_, _) => const PnrScreen()),
+        _branch('/settings', (_, _) => const SettingsScreen()),
+      ],
+    ),
+    GoRoute(path: '/pick-station', builder: (_, _) => const SearchScreen(pickStation: true)),
+    GoRoute(path: '/trains', builder: (_, _) => const TrainsScreen()),
+    GoRoute(
+      path: '/live/:number',
+      builder: (_, state) => LiveScreen(number: state.pathParameters['number']!),
+    ),
   ],
 );
