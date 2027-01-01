@@ -5,6 +5,7 @@ import '../features/live_status/presentation/live_screen.dart';
 import '../features/reservation/presentation/pnr_screen.dart';
 import '../features/search/presentation/search_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
+import '../features/station/presentation/station_screen.dart';
 import '../features/trains_between/presentation/trains_screen.dart';
 import 'app_shell.dart';
 
@@ -24,6 +25,13 @@ final router = GoRouter(
     ),
     GoRoute(path: '/pick-station', builder: (_, _) => const SearchScreen(pickStation: true)),
     GoRoute(path: '/trains', builder: (_, _) => const TrainsScreen()),
+    GoRoute(
+      path: '/station/:code',
+      builder: (_, state) {
+        final code = state.pathParameters['code']!;
+        return StationScreen(code: code, name: state.uri.queryParameters['name'] ?? code);
+      },
+    ),
     GoRoute(
       path: '/live/:number',
       builder: (_, state) => LiveScreen(number: state.pathParameters['number']!),

@@ -131,20 +131,26 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         context.pop(result);
         return;
       }
-      final isFrom = await showModalBottomSheet<bool>(
+      final choice = await showModalBottomSheet<String>(
         context: context,
         useRootNavigator: true,
         builder: (sheet) => SafeArea(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              ListTile(title: const Text('Use as From'), onTap: () => Navigator.pop(sheet, true)),
-              ListTile(title: const Text('Use as To'), onTap: () => Navigator.pop(sheet, false)),
+              ListTile(title: const Text('View station board'), onTap: () => Navigator.pop(sheet, 'board')),
+              ListTile(title: const Text('Use as From'), onTap: () => Navigator.pop(sheet, 'from')),
+              ListTile(title: const Text('Use as To'), onTap: () => Navigator.pop(sheet, 'to')),
             ],
           ),
         ),
       );
-      if (isFrom == null || !mounted) return;
+      if (choice == null || !mounted) return;
+      if (choice == 'board') {
+        context.push(Uri(path: '/station/${result.code}', queryParameters: {'name': result.name}).toString());
+        return;
+      }
+      final isFrom = choice == 'from';
       final prefs = ref.read(preferencesProvider);
       await ref.read(preferencesProvider.notifier).change(isFrom
           ? prefs.copyWith(fromCode: result.code, fromName: result.name)
