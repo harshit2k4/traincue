@@ -104,6 +104,11 @@ class _TrainsScreenState extends ConsumerState<TrainsScreen> {
             trip: sorted[i],
             highlighted: i == 0,
             onTap: () => context.push('/live/${sorted[i].number}'),
+            onFare: () => context.push(Uri(path: '/fare/${sorted[i].number}', queryParameters: {
+              'from': sorted[i].fromCode,
+              'to': sorted[i].toCode,
+              'date': isoDate(_date),
+            }).toString()),
           ),
         ),
     ];

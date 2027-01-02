@@ -6,7 +6,9 @@ import '../../../shared/widgets/journey.dart';
 import '../domain/trip.dart';
 
 class TripCard extends StatelessWidget {
-  const TripCard({super.key, required this.trip, required this.highlighted, required this.onTap});
+  const TripCard({super.key, required this.trip, required this.highlighted, required this.onTap, required this.onFare});
+
+  final VoidCallback onFare;
 
   final Trip trip;
   final bool highlighted;
@@ -59,6 +61,15 @@ class TripCard extends StatelessWidget {
                               color: highlighted ? Colors.white : null)),
                     ),
                 ],
+              ),
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton.icon(
+                  onPressed: onFare,
+                  icon: const Icon(Icons.event_seat_outlined, size: 18),
+                  label: const Text('Seats and fare'),
+                ),
               ),
             ],
           ),

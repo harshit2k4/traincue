@@ -8,6 +8,7 @@ import '../../../shared/format.dart';
 import '../../../shared/json.dart';
 import '../../../shared/widgets/journey.dart';
 import '../../../shared/widgets/page_body.dart';
+import 'prediction_panel.dart';
 
 class PnrScreen extends ConsumerStatefulWidget {
   const PnrScreen({super.key});
@@ -119,6 +120,9 @@ class _PnrScreenState extends ConsumerState<PnrScreen> {
             ),
           ),
           const TicketCut(),
+          // Only useful while someone is still waiting for a berth.
+          if (asMaps(d['passengers']).any((p) => p['isWaitlisted'] == true || p['isRAC'] == true))
+            PredictionPanel(key: ValueKey(asText(d['pnrNumber'])), pnr: asText(d['pnrNumber'])),
           for (final p in asMaps(d['passengers']))
             ListTile(
               title: Text('Passenger ${asText(p['passengerNumber'])}'),
