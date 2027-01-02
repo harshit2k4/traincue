@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../shared/format.dart';
 import '../../../shared/widgets/empty_state.dart';
@@ -111,16 +112,38 @@ class LiveScreen extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: 12),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final (label, icon, page) in const [
+              ('Coaches', Icons.view_week_outlined, 'coaches'),
+              ('Delay report', Icons.history, 'delay'),
+              ('Route', Icons.map_outlined, 'route'),
+            ])
+              ActionChip(
+                avatar: Icon(icon, size: 18),
+                label: Text(label),
+                onPressed: () => context.push('/train/$number/$page'),
+              ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Text('Tap a station for its coach position.', style: TextStyle(fontSize: 12, color: muted)),
+        const SizedBox(height: 8),
         Card(
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
               children: [
                 for (var i = 0; i < s.stops.length; i++)
-                  StopTile(
-                    stop: s.stops[i],
-                    isNext: s.stops[i].code == s.nextCode,
-                    isLast: i == s.stops.length - 1,
+                  InkWell(
+                    onTap: () => context.push('/train/$number/coaches?station=${s.stops[i].code}'),
+                    child: StopTile(
+                      stop: s.stops[i],
+                      isNext: s.stops[i].code == s.nextCode,
+                      isLast: i == s.stops.length - 1,
+                    ),
                   ),
               ],
             ),

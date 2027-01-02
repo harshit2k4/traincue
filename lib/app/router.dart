@@ -2,10 +2,14 @@ import 'package:go_router/go_router.dart';
 
 import '../features/home/presentation/home_screen.dart';
 import '../features/live_status/presentation/live_screen.dart';
+import '../features/reservation/presentation/fare_screen.dart';
 import '../features/reservation/presentation/pnr_screen.dart';
 import '../features/search/presentation/search_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/station/presentation/station_screen.dart';
+import '../features/train_info/presentation/coaches_screen.dart';
+import '../features/train_info/presentation/delay_screen.dart';
+import '../features/train_info/presentation/route_screen.dart';
 import '../features/trains_between/presentation/trains_screen.dart';
 import 'app_shell.dart';
 
@@ -31,6 +35,33 @@ final router = GoRouter(
         final code = state.pathParameters['code']!;
         return StationScreen(code: code, name: state.uri.queryParameters['name'] ?? code);
       },
+    ),
+    GoRoute(
+      path: '/fare/:number',
+      builder: (_, state) {
+        final q = state.uri.queryParameters;
+        return FareScreen(
+          number: state.pathParameters['number']!,
+          from: q['from'] ?? '',
+          to: q['to'] ?? '',
+          date: q['date'] ?? '',
+        );
+      },
+    ),
+    GoRoute(
+      path: '/train/:number/coaches',
+      builder: (_, state) => CoachesScreen(
+        number: state.pathParameters['number']!,
+        station: state.uri.queryParameters['station'],
+      ),
+    ),
+    GoRoute(
+      path: '/train/:number/delay',
+      builder: (_, state) => DelayScreen(number: state.pathParameters['number']!),
+    ),
+    GoRoute(
+      path: '/train/:number/route',
+      builder: (_, state) => RouteScreen(number: state.pathParameters['number']!),
     ),
     GoRoute(
       path: '/live/:number',
