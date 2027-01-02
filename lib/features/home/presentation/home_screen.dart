@@ -90,6 +90,26 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ),
             const SizedBox(height: 20),
             PinnedTrain(number: prefs.pinnedTrain),
+            const SizedBox(height: 20),
+            const Text('More', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 10),
+            Card(
+              child: Column(
+                children: [
+                  for (final (icon, label, path) in const [
+                    (Icons.alt_route, 'Journey planner', '/journey'),
+                    (Icons.warning_amber_rounded, 'Cancellations and diversions', '/exceptions'),
+                    (Icons.directions_transit, 'Local trains', '/local'),
+                  ])
+                    ListTile(
+                      leading: Icon(icon),
+                      title: Text(label),
+                      trailing: const Icon(Icons.chevron_right),
+                      onTap: () => context.push(path),
+                    ),
+                ],
+              ),
+            ),
           ],
         ),
       ),

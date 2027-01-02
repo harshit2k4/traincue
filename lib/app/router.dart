@@ -1,12 +1,15 @@
 import 'package:go_router/go_router.dart';
 
+import '../features/exceptions/presentation/exceptions_screen.dart';
 import '../features/home/presentation/home_screen.dart';
+import '../features/journey/presentation/journey_screen.dart';
 import '../features/live_status/presentation/live_screen.dart';
 import '../features/reservation/presentation/fare_screen.dart';
 import '../features/reservation/presentation/pnr_screen.dart';
 import '../features/search/presentation/search_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/station/presentation/station_screen.dart';
+import '../features/suburban/presentation/suburban_screen.dart';
 import '../features/train_info/presentation/coaches_screen.dart';
 import '../features/train_info/presentation/delay_screen.dart';
 import '../features/train_info/presentation/route_screen.dart';
@@ -63,6 +66,9 @@ final router = GoRouter(
       path: '/train/:number/route',
       builder: (_, state) => RouteScreen(number: state.pathParameters['number']!),
     ),
+    GoRoute(path: '/journey', builder: (_, _) => const JourneyScreen()),
+    GoRoute(path: '/exceptions', builder: (_, _) => const ExceptionsScreen()),
+    GoRoute(path: '/local', builder: (_, _) => const SuburbanScreen()),
     GoRoute(
       path: '/live/:number',
       builder: (_, state) => LiveScreen(number: state.pathParameters['number']!),
